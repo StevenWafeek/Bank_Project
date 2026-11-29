@@ -1,98 +1,152 @@
-# MIeBank
+# 🏦 MIeBank – Online Banking Application
 
-A modern banking web app: **Go** backend + **React** frontend (Vite).
+MIeBank is a full-stack banking application designed to provide users with a modern and convenient digital banking experience. It allows users to manage their banking activities through a clean, responsive interface.
 
-## Features
-- Sign up / log in (bcrypt-hashed passwords, HTTP-only session cookies, 30-min sliding sessions)
-- Interactive dashboard with quick actions:
-  - **Your Balance** (with quick-access QR toggle and instant action pills)
-  - **Transfer to Another Account** (instant peer transfers by account number or email, real-time recipient verification, QR code data parser/scanner)
-  - **Deposit** and **Withdraw** (whole dollar amounts, $20 min, $1M max)
-  - **Bill Payment** (utilities, electric, water, fiber internet, mobile phone, and health insurance)
-  - **Charity Donations** (curated verified organizations, impact causes, dedicated personal notes, and official tax receipt reference)
-  - **Manage Account** (profile name editing, password changes, account limits, and 1-click account copying)
-- **Unique Account QR Code for Every Account** (dynamically generated for each user account, downloadable PNG, touch-free transfer sharing)
-- Recent transaction history with detailed transaction types, descriptions/notes, and category filter pills
-- About page for MIeBank
+🌐 **Live Demo:** [MIeBank](https://miebank.stevenwafeek.workers.dev/)
 
-## Run
-Requires Go 1.22+ and Node.js 18+.
+---
+
+## 📗 Table of Contents
+
+- [📖 About the Project](#-about-the-project)
+- [✨ Key Features](#-key-features)
+- [🛠 Built With](#-built-with)
+- [💻 Getting Started](#-getting-started)
+- [🚀 Deployment](#-deployment)
+- [👤 Author](#-author)
+- [🤝 Contributing](#-contributing)
+- [⭐ Show Your Support](#-show-your-support)
+- [📝 License](#-license)
+
+---
+
+## 📖 About the Project
+
+MIeBank is an online banking application built to simulate everyday banking operations through a user-friendly web application.
+
+The project focuses on providing a smooth banking experience, allowing users to manage their accounts, perform financial transactions, and access different banking services from one place.
+
+🔗 **Live Website:** [https://miebank.stevenwafeek.workers.dev/](https://miebank.stevenwafeek.workers.dev/)
+
+---
+
+## ✨ Key Features
+
+- 🔐 User Authentication – Secure sign-in and access to personal banking services.
+- 💳 Card Management – View and manage banking card details.
+- 🏦 IBAN Details – Access account and IBAN information.
+- 💸 Money Transfers – Transfer money through the banking interface.
+- 🧾 Bill Payments – Manage and pay bills.
+- 📱 QR Code – QR code-related banking functionality.
+- ❤️ Donations – Access donation/payment functionality.
+- 📊 Banking Dashboard – View and manage banking information.
+- 📱 Responsive Design – Designed to work across different screen sizes.
+
+---
+
+## 🛠 Built With
+
+### Technologies
+
+- ⚛️ React
+- 💻 JavaScript
+- 🎨 CSS
+- 🧩 HTML
+- 🔧 Git & GitHub
+
+> Update this section with the additional backend technologies and libraries used in your project.
+
+---
+
+## 💻 Getting Started
+
+To get a local copy up and running, follow these steps.
+
+### 📋 Prerequisites
+
+You need to have the following installed:
+
+- Node.js
+- npm
+- Git
+- A code editor (VS Code recommended)
+
+### 📥 Setup
+
+Clone the repository:
 
 ```bash
-# 1. Build the React frontend (once, and after frontend changes)
-cd frontend
+git clone https://github.com/StevenWafeek/Bank_Project.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Bank_Project
+```
+
+If you want to use the specific branch:
+
+```bash
+git checkout signin_card_iban_details
+```
+
+### 📦 Install
+
+Install the project dependencies:
+
+```bash
 npm install
-npm run build
-cd ..
-
-# 2. Start the server (serves the API and the built frontend)
-go run .
-# open http://localhost:8080
 ```
 
-### Frontend development (hot reload)
-Run `go run .` in one terminal and `cd frontend && npm run dev` in another, then open http://localhost:5173. Vite proxies `/api` to the Go server on :8080.
+> If your frontend and backend are in separate folders, install the dependencies inside each project directory.
 
-Environment variables (optional):
-| Var | Default |
-| --- | --- |
-| `ADDR` | `:8080` |
-| `DB_PATH` | `data/miebank.db` |
-| `STATIC_DIR` | `frontend/dist` |
+### ▶️ Usage
 
-Data is stored in **SQLite** (pure-Go driver `modernc.org/sqlite`, no CGO/C compiler needed). Tables `users` and `transactions` are created and migrated automatically on startup. Amounts are stored as integer cents.
+Start the development server:
 
-## Test
 ```bash
-go test -v ./...              # backend (store, api, money, session, web)
-cd frontend && npm test       # frontend validation tests
+npm run dev
 ```
 
-## API
-| Method | Path | Body | Description |
-| --- | --- | --- | --- |
-| POST | `/api/signup` | `{name, email, password}` | Register new account |
-| POST | `/api/login` | `{email, password}` | Log in |
-| POST | `/api/logout` | – | Log out |
-| GET | `/api/me` | – | Current authenticated user profile |
-| GET | `/api/balance` | – | Current balance and account number |
-| POST | `/api/deposit` | `{amount}` | Deposit funds ($20 min, whole dollars) |
-| POST | `/api/withdraw` | `{amount}` | Withdraw funds ($20 min, whole dollars) |
-| POST | `/api/transfer` | `{recipient, amount, note}` | Instant transfer to another MIeBank account |
-| POST | `/api/transfer/lookup` | `{query}` | Verify recipient before transferring |
-| POST | `/api/bills/pay` | `{biller, reference, amount}` | Pay utility or service bill |
-| POST | `/api/donate` | `{charity, amount, note, anonymous}` | Donate to charity organization |
-| PUT | `/api/account/profile` | `{name}` | Update user profile name |
-| PUT | `/api/account/password` | `{current_password, new_password}` | Update account password |
-| GET | `/api/account/qr` | – | Unique account QR code image (PNG) |
-| GET | `/api/transactions` | – | Transaction history with descriptions |
+If your project uses a different start command, use the command specified in its `package.json`.
 
-## Structure
-```
-main.go                    wires config, database, API and frontend together
-internal/
-  config/                  environment variables
-  models/                  User and Transaction types
-  store/                   SQLite: schema.go, store.go, users.go, transactions.go
-  session/                 in-memory login sessions
-  money/                   amount validation rules
-  api/                     HTTP API
-    server.go              route table
-    middleware.go          auth guard, session cookie, request logging
-    auth.go                signup / login / logout / me
-    account.go             balance / deposit / withdraw / transfer / bills / donate / qr
-    respond.go             JSON helpers
-  web/                     serves the React build (with SPA fallback)
-frontend/
-  src/
-    api/client.js          fetch wrapper for the API
-    context/AuthContext    logged-in user state
-    pages/                 AuthPage, DashboardPage, AboutPage
-    components/            Navbar, Footer, Layout, RequireAuth, Message
-      auth/                LoginForm, SignupForm
-      dashboard/           OptionCards, BalancePanel, MoneyForm, TransferPanel,
-                           BillsPanel, DonatePanel, ManageAccountPanel,
-                           AccountQR, TransactionsTable
-    utils/                 money formatting and amount validation
-    styles/style.css
-```
+---
+
+## 🚀 Deployment
+
+MIeBank is deployed and available online.
+
+🌍 **Live Demo:** [MIeBank – Online Banking](https://miebank.stevenwafeek.workers.dev/)
+
+The application is deployed using Cloudflare Workers.
+
+---
+
+## 👤 Author
+
+**Steven Wafeek Hakim**
+
+- GitHub: [@StevenWafeek](https://github.com/StevenWafeek)
+- LinkedIn: [Steven Wafeek](https://www.linkedin.com/in/steven-wafeek-b629341b6/)
+- Twitter: [@steven_hakeem](https://twitter.com/steven_hakeem)
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+Feel free to check the issues page.
+
+---
+
+## ⭐ Show Your Support
+
+If you like this project, please give it a ⭐ on GitHub!
+
+---
+
+## 📝 License
+
+This project is available for educational and portfolio purposes.
